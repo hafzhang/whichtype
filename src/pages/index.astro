@@ -4,9 +4,23 @@ import Quiz from '../components/Quiz.astro';
 import { SITE } from '../consts.ts';
 import { questions } from '../data/questions.ts';
 import { types } from '../data/types.ts';
-import { webSiteJsonLd, webApplicationJsonLd, quizJsonLd } from '../lib/seo.ts';
+import { faq } from '../data/faq.ts';
+import { webSiteJsonLd, webApplicationJsonLd, quizJsonLd, faqJsonLd } from '../lib/seo.ts';
 
-const jsonLd = [webSiteJsonLd(), webApplicationJsonLd(), quizJsonLd(questions.length)];
+const homeFaq = faq.filter((item) =>
+  [
+    'What dere type am I?',
+    'What dere are you?',
+    'How does the Whichtype dere test work?',
+  ].includes(item.question),
+);
+
+const jsonLd = [
+  webSiteJsonLd(),
+  webApplicationJsonLd(),
+  quizJsonLd(questions.length),
+  faqJsonLd(homeFaq),
+];
 ---
 
 <BaseLayout
@@ -18,7 +32,7 @@ const jsonLd = [webSiteJsonLd(), webApplicationJsonLd(), quizJsonLd(questions.le
   <section class="hero">
     <span class="eyebrow">16 scenarios · about 2 minutes</span>
     <h1>
-      Which <span class="grad">dere type</span> are you, really?
+      Dere test: which <span class="grad">dere type</span> are you?
     </h1>
     <p class="lede">
       Answer sixteen everyday scenarios and get a primary dere type, a wing type,
@@ -64,6 +78,29 @@ const jsonLd = [webSiteJsonLd(), webApplicationJsonLd(), quizJsonLd(questions.le
         Your top score is your primary type. The runner-up is your wing: the flavor
         that bends the main type in a different direction.
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Quick questions</h2>
+        <p>
+          What dere type am I, what the score actually means, and whether your
+          answers go anywhere.
+        </p>
+      </div>
+      <a class="btn btn-small" href="/faq/">All questions</a>
+    </div>
+    <div class="faq-list" style="margin:0">
+      {
+        homeFaq.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <div class="faq-answer">{item.answer}</div>
+          </details>
+        ))
+      }
     </div>
   </section>
 

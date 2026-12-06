@@ -1301,6 +1301,27 @@ table.compare tbody tr:last-child td {
   border-bottom: 0;
 }
 
+/* Dere types comparison chart (/dere-types/chart/) */
+table.compare.chart-table {
+  min-width: 920px;
+}
+
+table.compare.chart-table tbody th {
+  width: auto;
+  white-space: nowrap;
+}
+
+.chart-table .type-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--type-color);
+  margin-right: 8px;
+  vertical-align: middle;
+  box-shadow: 0 0 10px var(--type-color);
+}
+
 /* FAQ */
 
 .faq-list {

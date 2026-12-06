@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { typeMap } from '../../../data/types.ts';
+import { chartRows } from '../../../data/chart.ts';
+import { articleJsonLd } from '../../../lib/seo.ts';
+
+const title =
+  'Dere Types Chart: Compare All 10 Types Side by Side | Whichtype';
+const description =
+  'A side-by-side dere types chart comparing all ten types — tsundere, yandere, kuudere, dandere, deredere, himedere, kamidere, bakadere, sadodere and mayadere — across surface, motive and the fastest tell.';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: 'Dere Types Chart: All 10 Compared Side by Side',
+    description,
+    path: '/dere-types/chart/',
+    image: '/og/dere-types-chart.png',
+  }),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/dere-types/chart/"
+  ogImage="/og/dere-types-chart.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Dere Types', href: '/dere-types/' },
+    { name: 'Chart', href: '/dere-types/chart/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <h1>The dere types chart, all in one place</h1>
+    <p>
+      Ten types, compared across the surface, the motive underneath it, and the
+      single fastest tell. Screenshot it, share it, or link to it — credit back
+      to whichtype.app is appreciated but not required.
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="table-wrap">
+      <table class="compare chart-table">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Kana</th>
+            <th scope="col">Prefix</th>
+            <th scope="col">Surface</th>
+            <th scope="col">Underneath</th>
+            <th scope="col">The tell</th>
+            <th scope="col">Read</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            chartRows.map((row) => {
+              const type = typeMap[row.id];
+              return (
+                <tr style={`--type-color:${type.color}`}>
+                  <th scope="row">
+                    <span class="type-dot" aria-hidden="true" />
+                    {type.name}
+                  </th>
+                  <td>{type.kana}</td>
+                  <td>{row.prefix}</td>
+                  <td>{row.surface}</td>
+                  <td>{row.underneath}</td>
+                  <td>{row.tell}</td>
+                  <td><a href={`/dere-types/${type.id}/`}>Guide →</a></td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px;max-width:64ch">
+      Each row links to a longer guide with signals, strengths, blind spots and
+      character examples. This chart is the one-screen version.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>How to read this chart</h2>
+      <p>
+        Every dere type is built the same way: a prefix describes the surface
+        behavior, and the shared <em>-dere</em> suffix describes what shows up
+        once affection or trust enters the picture. The chart separates those two
+        layers because the difference between two types is almost never the
+        surface alone — it is what is driving the surface.
+      </p>
+      <ul>
+        <li>
+          <strong>Tsundere vs kuudere</strong> both read as cool, but a tsundere
+          is defending against being seen; a kuudere is simply quiet by default.
+        </li>
+        <li>
+          <strong>Yandere vs mayadere</strong> both start intense, but yandere
+          intensity points at one person, while mayadere hostility is a gate
+          that flips into loyalty once respect is earned.
+        </li>
+        <li>
+          <strong>Deredere vs bakadere</strong> are both open, but deredere is
+          straightforward warmth; bakadere adds clumsiness and zero filter.
+        </li>
+      </ul>
+      <p>
+        The labels overlap because people do. The full dere test scores all ten
+        at once and shows your primary plus a wing, which is usually where the
+        real answer lives.
+      </p>
+    </div>
+  </section>
+
+  <div class="cta-panel">
+    <div>
+      <h2>See which row is actually you</h2>
+      <p>Sixteen scenarios sort the ten types with a transparent 64-point score.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+      <a class="btn" href="/dere-types/">Back to all types</a>
+    </div>
+  </div>
+</BaseLayout>

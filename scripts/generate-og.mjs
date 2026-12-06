@@ -72,6 +72,22 @@ const items = [
     accent: '#35d0bd',
     accentAlt: '#8ce8dc',
   },
+  {
+    file: 'dere-types-chart.png',
+    kicker: 'COMPARISON CHART',
+    title: 'Dere Types Chart',
+    sub: 'All 10 types compared side by side',
+    accent: '#b46cff',
+    accentAlt: '#6f8dff',
+  },
+  {
+    file: 'about.png',
+    kicker: 'ABOUT',
+    title: 'Who Makes the Dere Test',
+    sub: 'Method, scoring and answer privacy',
+    accent: '#35d0bd',
+    accentAlt: '#8ce8dc',
+  },
 ];
 
 function escapeXml(value) {

@@ -1,4 +1,4 @@
-import { SITE } from '../consts.ts';
+import { SITE, AUTHOR } from '../consts.ts';
 
 export interface BreadcrumbItem {
   name: string;
@@ -72,7 +72,7 @@ export function articleJsonLd(options: {
   dateModified?: string;
   image?: string;
 }) {
-  const published = options.datePublished ?? '2026-12-07';
+  const published = options.datePublished ?? SITE.publishedDate;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -84,9 +84,9 @@ export function articleJsonLd(options: {
     datePublished: published,
     dateModified: options.dateModified ?? published,
     author: {
-      '@type': 'Organization',
-      name: SITE.name,
-      url: SITE.url,
+      '@type': 'Person',
+      name: AUTHOR.name,
+      url: absoluteUrl(AUTHOR.url),
     },
     publisher: {
       '@type': 'Organization',

@@ -140,6 +140,50 @@ const jsonLd = [
       </div>
     </section>
 
+    {
+      type.id === 'kuudere' && (
+        <section class="section">
+          <h2 class="section-title">Kuudere test: four quick signs</h2>
+          <p class="muted" style="max-width:64ch">
+            The search volume for a standalone kuudere test is still tiny, so the
+            quick version lives here instead. Tick how many of these sound like
+            you — three or more and kuudere is likely in your top two on the full
+            dere test.
+          </p>
+          <ul class="signal-list" style="margin-top:14px">
+            <li>You would rather handle a problem yourself than explain why it is hard.</li>
+            <li>People describe you as calm before they describe you as warm.</li>
+            <li>You show care by fixing something, not by talking about the feeling.</li>
+            <li>A genuine compliment makes you go quiet for a beat.</li>
+          </ul>
+          <div class="actions" style="margin-top:18px">
+            <a class="btn btn-primary" href="/#quiz">Score it on the full dere test</a>
+          </div>
+        </section>
+      )
+    }
+    {
+      type.id === 'dandere' && (
+        <section class="section">
+          <h2 class="section-title">Dandere test: four quick signs</h2>
+          <p class="muted" style="max-width:64ch">
+            A standalone dandere test does not earn its own page yet, so the
+            self-check is here. Count how many fit — three or more and dandere
+            is probably competing for your primary on the full test.
+          </p>
+          <ul class="signal-list" style="margin-top:14px">
+            <li>You speak in full sentences one-on-one and in fragments in a group.</li>
+            <li>You notice someone being left out and quietly make space for them.</li>
+            <li>You write longer messages than you would ever say out loud.</li>
+            <li>You need a minute before answering anything personal.</li>
+          </ul>
+          <div class="actions" style="margin-top:18px">
+            <a class="btn btn-primary" href="/#quiz">Score it on the full dere test</a>
+          </div>
+        </section>
+      )
+    }
+
     <div class="cta-panel">
       <div>
         <h2>Are you actually {type.name.toLowerCase()}?</h2>

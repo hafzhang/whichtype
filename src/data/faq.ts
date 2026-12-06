@@ -54,4 +54,14 @@ export const faq: FaqItem[] = [
     answer:
       'Yes. Go back to the home page and start over whenever you want. Nothing is saved, so each run begins from zero, and the URL will update with the new result when you finish.',
   },
+  {
+    question: 'What dere type am I?',
+    answer:
+      'The fastest way to find out is the 16-question dere test on the home page. It maps your answers across all ten types and gives you a primary type, a wing type and the full percentage split. If you only want a quick read, start with the type guides — tsundere, kuudere and deredere cover the most common patterns — then run the test to confirm which one actually wins your score.',
+  },
+  {
+    question: 'What dere are you?',
+    answer:
+      'That depends on which behavior dominates your answers, not on a label you pick. The test compares all ten types at once, so your result is whichever pattern scored highest on the scenarios you chose — often with a close second (your wing) bending the result in a different direction.',
+  },
 ];

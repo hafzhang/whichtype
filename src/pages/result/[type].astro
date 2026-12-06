@@ -68,9 +68,24 @@ const jsonLd = [
 
     <section class="section">
       <div class="prose">
-        <h2>What the test saw</h2>
-        <p>{content.outward}</p>
-        <p>{content.inward}</p>
+        <h2>How your result maps to the score</h2>
+        <p>
+          A {type.name.toLowerCase()} result means your answers handed more points
+          to {type.name.toLowerCase()} than to any other type — almost never by a
+          landslide. The test scores all ten types at once, so most results are a
+          close race between a primary and a wing, with the other eight still
+          carrying real weight. Your personal result page shows that full shape,
+          not just the winner.
+        </p>
+        <p>
+          This page is the static landing version that shared links point to, so
+          every {type.name.toLowerCase()} result has somewhere useful to land.
+          Your own percentages are encoded in the link that starts with{' '}
+          <code>/result/?s=</code>, and those parameterized URLs are kept out of
+          search results on purpose. For the deeper definition — signals,
+          strengths, blind spots and character examples — open the{' '}
+          <a href={`/dere-types/${type.id}/`}>full {type.name.toLowerCase()} guide</a>.
+        </p>
         <h2>Why the wing matters</h2>
         <p>
           A {type.name.toLowerCase()} result does not mean every answer pointed the
@@ -78,13 +93,6 @@ const jsonLd = [
           places where your behavior bends toward a different pattern. The full
           result page shows all ten percentages so you can see the shape of the
           mix.
-        </p>
-        <h2>This page is a landing page, not your score</h2>
-        <p>
-          Every {type.name.toLowerCase()} gets this static page so shared links have
-          somewhere useful to land. Your personal scores are encoded in the result
-          link you copied from the test — that link starts with
-          <code>/result/?s=</code> and is intentionally kept out of search results.
         </p>
       </div>
     </section>

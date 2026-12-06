@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, AUTHOR, CONTACT_EMAIL } from '../consts.ts';
+import { articleJsonLd } from '../lib/seo.ts';
+
+const title = 'About Whichtype: Who Makes the Dere Test & How It Is Scored | Whichtype';
+const description =
+  `Who builds Whichtype, how the 16-question dere test is scored (the +3/+1, 64-point model), ` +
+  `and the no-login, no-stored-answers policy. Corrections welcome at ${CONTACT_EMAIL}.`;
+
+const jsonLd = [
+  articleJsonLd({
+    headline: 'About Whichtype: Method, Author & Answer Privacy',
+    description,
+    path: '/about/',
+    image: '/og/about.png',
+  }),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about/"
+  ogImage="/og/about.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <h1>About Whichtype</h1>
+    <p>
+      A short, honest page about who runs this site, how the test is built, and
+      what happens to your answers. If something reads as wrong, tell us — the
+      address is at the bottom.
+    </p>
+  </div>
+
+  <article>
+    <section class="section" style="padding-top:0">
+      <h2 class="section-title">Who makes this site</h2>
+      <div class="prose">
+        <p>
+          Whichtype is written and maintained by{' '}
+          <strong>{AUTHOR.name}</strong>, {AUTHOR.bio} The questions, type
+          guides, scoring model and share card are all original to this site —
+          nothing is copied from quiz wikis or competitors.
+        </p>
+        <p>
+          This is an independent editorial project, not affiliated with any
+          studio, wiki or fandom platform. {SITE.brand} is the only domain it
+          runs on.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">How the 16-question test is scored</h2>
+      <div class="prose">
+        <p>
+          The dere test has <strong>16 scenario questions</strong>. Each question
+          offers four reactions, and every reaction is worth exactly four points:
+        </p>
+        <ul>
+          <li>
+            <strong>+3 to one primary dere type</strong> — the pattern the answer
+            most clearly belongs to.
+          </li>
+          <li>
+            <strong>+1 to one related (wing) type</strong> — a neighboring pattern
+            the answer also leans toward.
+          </li>
+        </ul>
+        <p>
+          Sixteen answers therefore always distribute <strong>64 points</strong>
+          across the ten types. Your <strong>primary type</strong> is the highest
+          score, your <strong>wing type</strong> is the second highest, and the
+          bar chart on the result page shows how all ten types split your answers.
+        </p>
+        <p>
+          Scoring is fully deterministic: the same sixteen answers always produce
+          the same result, and you can expand the per-question breakdown on the
+          result page to audit exactly which answer added which points. There is
+          no hidden weighting, no &ldquo;AI,&rdquo; and no personality-quiz
+          black box.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Your answers are never stored</h2>
+      <div class="prose">
+        <p>
+          The entire test runs in your browser. Whichtype has no server-side
+          application, no database and no user accounts. Your answers, your
+          result and your name are never transmitted to a server.
+        </p>
+        <p>
+          If you copy your <strong>full result link</strong> (the one starting
+          with <code>/result/?s=</code>), your sixteen answers and ten scores are
+          encoded in the URL itself so the page can rebuild your result. That
+          means anyone you send the link to can read those answers — share it
+          accordingly. Those parameterized result URLs are kept out of search
+          engines on purpose.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Corrections and feedback</h2>
+      <div class="prose">
+        <p>
+          Type descriptions and character examples are written from general
+          fandom knowledge, not from canonical authority. If a fact is off, a
+          character is a bad fit, or a definition drifted, send it to{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and it will be
+          fixed. The full changelog of corrections lives in the site&rsquo;s
+          source history.
+        </p>
+        <p>
+          This is a language and reflection tool, not a clinical instrument. A
+          dere result describes a pattern of behavior; it does not diagnose
+          anyone.
+        </p>
+      </div>
+    </section>
+
+    <div class="cta-panel">
+      <div>
+        <h2>Start the test</h2>
+        <p>Sixteen scenarios, 64 transparent points, ten types and a wing.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+        <a class="btn" href="/dere-types/">Browse dere types</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
