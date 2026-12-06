@@ -11,6 +11,29 @@ export function absoluteUrl(pathname: string): string {
   return `${SITE.url}${clean}`;
 }
 
+/**
+ * Trim a meta description at a sentence boundary instead of chopping mid-word.
+ * Never appends an ellipsis: if a sentence does not fit, drop it and keep the
+ * previous complete sentence, even if the result is shorter than maxLength.
+ */
+export function metaDescription(text: string, maxLength = 160): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+
+  const sentences = clean.match(/[^.!?]+[.!?]+(?:["')\]]+)?/g);
+  if (!sentences) return clean;
+
+  let kept = '';
+  for (const sentence of sentences) {
+    const next = kept ? `${kept} ${sentence.trim()}` : sentence.trim();
+    if (next.length > maxLength) break;
+    kept = next;
+  }
+
+  // If even the first sentence is too long, keep it whole rather than cutting.
+  return kept || sentences[0].trim();
+}
+
 export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   return {
     '@context': 'https://schema.org',

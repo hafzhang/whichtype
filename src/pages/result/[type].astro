@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { types, typeMap, type TypeId } from '../../data/types.ts';
 import { typeContent } from '../../data/typeContent.ts';
-import { articleJsonLd } from '../../lib/seo.ts';
+import { articleJsonLd, metaDescription } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
   return types.map((type) => ({
@@ -13,16 +13,13 @@ export function getStaticPaths() {
 
 const { type } = Astro.props as { type: (typeof types)[number] };
 const content = typeContent[type.id];
-const description =
-  content.resultIntro.length > 156
-    ? `${content.resultIntro.slice(0, 153).trimEnd()}…`
-    : content.resultIntro;
+const description = metaDescription(content.resultIntro);
 
 const related = content.related.map((id: TypeId) => typeMap[id]);
 
 const jsonLd = [
   articleJsonLd({
-    headline: `${type.name} Result: What It Means on the Dere Test`,
+    headline: `${type.name} Result: Meaning & Traits`,
     description,
     path: `/result/${type.id}/`,
     image: `/og/result-${type.id}.png`,
@@ -31,7 +28,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`${type.name} Result: What It Means on the Dere Test | Whichtype`}
+  title={`${type.name} Result: Meaning & Traits | Whichtype`}
   description={description}
   canonicalPath={`/result/${type.id}/`}
   ogImage={`/og/result-${type.id}.png`}

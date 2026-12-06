@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { typeMap } from '../../data/types.ts';
+import type { TypeId } from '../../data/types.ts';
+import { comparePairs } from '../../data/compare.ts';
+import type { ComparePair } from '../../data/compare.ts';
+import { articleJsonLd, faqJsonLd, metaDescription } from '../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return comparePairs.map((pair) => ({
+    params: { pair: pair.slug },
+    props: { pair },
+  }));
+}
+
+const { pair } = Astro.props as { pair: ComparePair };
+const a = typeMap[pair.a];
+const b = typeMap[pair.b];
+const description = metaDescription(pair.description);
+const others = comparePairs.filter((item) => item.slug !== pair.slug);
+
+const testHref = (id: TypeId) =>
+  id === 'tsundere' || id === 'yandere' ? `/${id}-test/` : '/#quiz';
+const testLabel = (id: TypeId) =>
+  id === 'tsundere' || id === 'yandere' ? `${typeMap[id].name} test` : 'Full dere test';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: `${a.name} vs ${b.name}: What is the Difference?`,
+    description,
+    path: `/compare/${pair.slug}/`,
+    image: `/og/compare-${pair.slug}.png`,
+  }),
+  faqJsonLd(pair.faq),
+];
+---
+
+<BaseLayout
+  title={pair.title}
+  description={pair.description}
+  canonicalPath={`/compare/${pair.slug}/`}
+  ogImage={`/og/compare-${pair.slug}.png`}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: `${a.name} vs ${b.name}`, href: `/compare/${pair.slug}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <h1>{pair.headline}</h1>
+    <p>{pair.intro}</p>
+  </div>
+
+  <div class="compare-grid">
+    <section class="compare-card" style={`--type-color:${a.color}`}>
+      <div class="kana">{a.kana}</div>
+      <h2>{a.name}</h2>
+      <p>{a.tagline}</p>
+      <p>{pair.cards.a}</p>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn btn-small" href={`/dere-types/${a.id}/`}>{a.name} guide</a>
+        <a class="btn btn-small" href={testHref(a.id)}>{testLabel(a.id)}</a>
+      </div>
+    </section>
+    <section class="compare-card" style={`--type-color:${b.color}`}>
+      <div class="kana">{b.kana}</div>
+      <h2>{b.name}</h2>
+      <p>{b.tagline}</p>
+      <p>{pair.cards.b}</p>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn btn-small" href={`/dere-types/${b.id}/`}>{b.name} guide</a>
+        <a class="btn btn-small" href={testHref(b.id)}>{testLabel(b.id)}</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">Side by side</h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col">{a.name}</th>
+            <th scope="col">{b.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            pair.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.a}</td>
+                <td>{row.b}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {
+    pair.sections.map((section) => (
+      <section class="section">
+        <div class="prose">
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map((text) => <p>{text}</p>)}
+          {section.bullets && (
+            <ul>
+              {section.bullets.map((bullet) => (
+                <li>
+                  <strong>{bullet.lead}</strong> {bullet.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <h2 class="section-title">Quick questions</h2>
+    <div class="faq-list" style="margin:0">
+      {
+        pair.faq.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <div class="faq-answer">{item.answer}</div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">More comparisons</h2>
+    <div class="related">
+      {
+        others.map((item) => (
+          <a href={`/compare/${item.slug}/`}>
+            <span
+              class="dot"
+              style={`--rel-color:${typeMap[item.a].color}`}
+            />
+            {typeMap[item.a].name} vs {typeMap[item.b].name}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="cta-panel">
+    <div>
+      <h2>Find out which one you actually are</h2>
+      <p>The full test scores both types — plus eight more — and shows the wing.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+      <a class="btn" href="/dere-types/">All dere types</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -2,12 +2,13 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { typeMap } from '../../../data/types.ts';
 import { chartRows } from '../../../data/chart.ts';
+import { comparePairs } from '../../../data/compare.ts';
 import { articleJsonLd } from '../../../lib/seo.ts';
 
 const title =
   'Dere Types Chart: Compare All 10 Types Side by Side | Whichtype';
 const description =
-  'A side-by-side dere types chart comparing all ten types — tsundere, yandere, kuudere, dandere, deredere, himedere, kamidere, bakadere, sadodere and mayadere — across surface, motive and the fastest tell.';
+  'A side-by-side chart of all ten dere types, compared by surface behavior, underlying motive and the fastest tell.';
 
 const jsonLd = [
   articleJsonLd({
@@ -113,6 +114,20 @@ const jsonLd = [
         at once and shows your primary plus a wing, which is usually where the
         real answer lives.
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Pair comparisons</h2>
+    <div class="related">
+      {
+        comparePairs.map((pair) => (
+          <a href={`/compare/${pair.slug}/`}>
+            <span class="dot" style={`--rel-color:${typeMap[pair.a].color}`} />
+            {typeMap[pair.a].name} vs {typeMap[pair.b].name}
+          </a>
+        ))
+      }
     </div>
   </section>
 

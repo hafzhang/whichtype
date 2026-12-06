@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { types, typeMap, type TypeId } from '../../data/types.ts';
 import { typeContent } from '../../data/typeContent.ts';
-import { articleJsonLd } from '../../lib/seo.ts';
+import { articleJsonLd, metaDescription } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
   return types.map((type) => ({
@@ -14,8 +14,7 @@ export function getStaticPaths() {
 const { type } = Astro.props as { type: (typeof types)[number] };
 const content = typeContent[type.id];
 const summary = content.summary;
-const description =
-  summary.length > 156 ? `${summary.slice(0, 153).trimEnd()}…` : summary;
+const description = metaDescription(summary);
 
 const testHref =
   type.id === 'tsundere' || type.id === 'yandere'
