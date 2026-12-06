@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { types, typeMap, type TypeId } from '../../data/types.ts';
+import { typeContent } from '../../data/typeContent.ts';
+import { articleJsonLd } from '../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return types.map((type) => ({
+    params: { type: type.id },
+    props: { type },
+  }));
+}
+
+const { type } = Astro.props as { type: (typeof types)[number] };
+const content = typeContent[type.id];
+const description =
+  content.resultIntro.length > 156
+    ? `${content.resultIntro.slice(0, 153).trimEnd()}…`
+    : content.resultIntro;
+
+const related = content.related.map((id: TypeId) => typeMap[id]);
+
+const jsonLd = [
+  articleJsonLd({
+    headline: `${type.name} Result: What It Means on the Dere Test`,
+    description,
+    path: `/result/${type.id}/`,
+    image: `/og/result-${type.id}.png`,
+  }),
+];
+---
+
+<BaseLayout
+  title={`${type.name} Result: What It Means on the Dere Test | Whichtype`}
+  description={description}
+  canonicalPath={`/result/${type.id}/`}
+  ogImage={`/og/result-${type.id}.png`}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: `${type.name} Result`, href: `/result/${type.id}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="result-page-hero" style={`--type-color:${type.color}`}>
+      <div class="entry-kana">{type.kana}</div>
+      <h1>If your result is {type.name}</h1>
+      <p>{content.resultIntro}</p>
+      <div class="actions" style="justify-content:flex-start;margin-top:18px">
+        <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+        <a class="btn" href={`/dere-types/${type.id}/`}>Full {type.name} guide</a>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:0">
+      <h2 class="section-title">Three things this result usually means</h2>
+      <div class="trait-grid">
+        {
+          content.resultTraits.map((trait, index) => (
+            <div class="trait">
+              <strong>Signal {index + 1}</strong>
+              {trait}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What the test saw</h2>
+        <p>{content.outward}</p>
+        <p>{content.inward}</p>
+        <h2>Why the wing matters</h2>
+        <p>
+          A {type.name.toLowerCase()} result does not mean every answer pointed the
+          same way. Your wing type is the second-highest score, and it explains the
+          places where your behavior bends toward a different pattern. The full
+          result page shows all ten percentages so you can see the shape of the
+          mix.
+        </p>
+        <h2>This page is a landing page, not your score</h2>
+        <p>
+          Every {type.name.toLowerCase()} gets this static page so shared links have
+          somewhere useful to land. Your personal scores are encoded in the result
+          link you copied from the test — that link starts with
+          <code>/result/?s=</code> and is intentionally kept out of search results.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Nearby types</h2>
+      <div class="related">
+        {
+          related.map((item) => (
+            <a href={`/result/${item.id}/`}>
+              <span class="dot" style={`--rel-color:${item.color}`} />
+              {item.name} result
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="cta-panel">
+      <div>
+        <h2>See your own numbers</h2>
+        <p>Sixteen questions, 64 points, ten types — and a wing you did not expect.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/#quiz">Start the test</a>
+        <a class="btn" href={`/dere-types/${type.id}/`}>Read the {type.name} guide</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

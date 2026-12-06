@@ -1,0 +1,21 @@
+{
+  "name": "whichtype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/generate-og.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "verify": "node scripts/verify-distribution.ts",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.0",
+    "astro": "^5.10.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

@@ -1,0 +1,104 @@
+---
+interface OptionInput {
+  text: string;
+  primary?: string;
+  secondary?: string;
+  points?: number;
+}
+
+interface QuestionInput {
+  slug: string;
+  prompt: string;
+  options: OptionInput[];
+}
+
+interface Props {
+  mode: 'main' | 'single';
+  questions: QuestionInput[];
+  targetType?: string;
+  testSlug?: string;
+  startLabel?: string;
+}
+
+const {
+  mode,
+  questions,
+  targetType = '',
+  testSlug = '',
+  startLabel = 'Start the test',
+} = Astro.props;
+
+const total = questions.length;
+const letters = ['A', 'B', 'C', 'D'];
+---
+
+<section
+  class="quiz"
+  id="quiz"
+  data-quiz={mode}
+  data-target={targetType}
+  data-test-slug={testSlug}
+  aria-label={mode === 'main' ? 'Dere test quiz' : 'Single type quiz'}
+>
+  <div class="quiz-meta">
+    <span class="quiz-count" data-count>Question 1 of {total}</span>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow="1" aria-label="Quiz progress">
+      <div class="progress-bar" data-progress></div>
+    </div>
+    <span class="quiz-hint" aria-hidden="true">1–4</span>
+  </div>
+
+  <form class="quiz-form" novalidate>
+    {
+      questions.map((question, index) => (
+        <fieldset
+          class="q-block"
+          data-index={index}
+          data-slug={question.slug}
+          hidden={false}
+        >
+          <legend class="q-prompt">
+            <span class="q-index">Question {index + 1} of {total}</span>
+            <span class="q-text">{question.prompt}</span>
+          </legend>
+          <div class="options">
+            {question.options.map((option, optionIndex) => (
+              <label class="option">
+                <input
+                  type="radio"
+                  name={`q${index}`}
+                  value={optionIndex}
+                  data-primary={option.primary}
+                  data-secondary={option.secondary}
+                  data-points={option.points}
+                />
+                <span class="option-body">
+                  <span class="option-key" aria-hidden="true">{letters[optionIndex]}</span>
+                  <span class="option-text">{option.text}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+
+  <div class="quiz-controls">
+    <button class="back-btn" type="button" data-back disabled>← Back</button>
+    <span class="quiz-hint">{startLabel}</span>
+  </div>
+
+  <noscript>
+    <p class="js-note">
+      All {total} questions are listed above so you can read them without
+      JavaScript. Scoring and results need JavaScript enabled in your browser.
+    </p>
+  </noscript>
+
+  <div class="quiz-result" data-result hidden aria-live="polite"></div>
+</section>
+
+<script>
+  import '../scripts/quiz-client.ts';
+</script>

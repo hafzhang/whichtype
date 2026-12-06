@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Quiz from '../components/Quiz.astro';
+import { singleTests } from '../data/singleTests.ts';
+import { articleJsonLd } from '../lib/seo.ts';
+
+const test = singleTests.tsundere;
+const jsonLd = [
+  articleJsonLd({
+    headline: 'Tsundere Test: Are You a Tsundere?',
+    description: test.description,
+    path: test.slug,
+    image: '/og/tsundere-test.png',
+  }),
+];
+---
+
+<BaseLayout
+  title={test.metaTitle}
+  description={test.description}
+  canonicalPath={test.slug}
+  ogImage="/og/tsundere-test.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Tsundere Test', href: test.slug },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <span class="eyebrow">8 scenarios · about a minute</span>
+    <h1>Tsundere Test</h1>
+    <p class="lede">{test.intro}</p>
+  </section>
+
+  <Quiz
+    mode="single"
+    questions={test.questions}
+    targetType={test.type}
+    testSlug={test.slug}
+    startLabel="Pick the reaction closest to your default."
+  />
+
+  <section class="section">
+    <div class="prose">
+      <h2>How this focused test scores</h2>
+      <p>
+        Each of the eight questions has one answer worth 2 points, one worth 1, and
+        one worth 0. That gives a maximum of 16 points, shown as a match percentage.
+        It measures only one type, so there is no wing and no ten-type chart here.
+      </p>
+      <p>
+        For the full picture, take the <a href="/">16-question dere test</a>. It
+        scores all ten types and shows where a tsundere pattern bends toward a
+        different one.
+      </p>
+      <h2>Want the definition first?</h2>
+      <p>
+        The <a href="/dere-types/tsundere/">tsundere guide</a> covers the etymology,
+        outward behavior, inner motive, signals, strengths and blind spots. If you
+        are deciding between two labels, the
+        <a href="/compare/tsundere-vs-yandere/">tsundere vs yandere comparison</a>
+        is the faster read.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

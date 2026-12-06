@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { types } from '../../data/types.ts';
+import { articleJsonLd } from '../../lib/seo.ts';
+
+const title = 'Dere Types: All 10 Types Explained (Chart + Meanings) | Whichtype';
+const description =
+  'A clear chart of the ten most common dere types — tsundere, yandere, kuudere, dandere, deredere, himedere, kamidere, bakadere, sadodere and mayadere — with guides and result pages for each.';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: 'Dere Types: All 10 Types Explained',
+    description,
+    path: '/dere-types/',
+    image: '/og/dere-types.png',
+  }),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/dere-types/"
+  ogImage="/og/dere-types.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Dere Types', href: '/dere-types/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <h1>Dere types, explained without the wiki maze</h1>
+    <p>
+      “Dere” comes from <em>deredere</em>, a Japanese word for being lovestruck.
+      Anime fandom turned it into a suffix: attach it to a behavior and you get a
+      type. Here are the ten types this site scores, with the one-line difference
+      that actually matters.
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="type-grid">
+      {
+        types.map((type) => (
+          <div class="type-card" style={`--type-color:${type.color}`}>
+            <div class="type-card-head">
+              <h3>{type.name}</h3>
+              <span class="type-kana">{type.kana}</span>
+            </div>
+            <p class="type-tagline">{type.tagline}</p>
+            <div class="type-card-actions">
+              <a href={`/dere-types/${type.id}/`}>Guide</a>
+              <a href={`/result/${type.id}/`}>Result page</a>
+              {type.id === 'tsundere' || type.id === 'yandere' ? (
+                <a href={`/${type.id}-test/`}>Test</a>
+              ) : (
+                <a href="/#quiz">Take the test</a>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The quick chart</h2>
+    <p class="muted" style="max-width:64ch">
+      Use this when you only need the difference in one line. Every row links to a
+      longer guide with signals, strengths, blind spots and examples.
+    </p>
+    <div class="table-wrap" style="margin-top:18px">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Kana</th>
+            <th scope="col">Core pattern</th>
+            <th scope="col">Read more</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            types.map((type) => (
+              <tr>
+                <th scope="row">{type.name}</th>
+                <td>{type.kana}</td>
+                <td>{type.tagline}</td>
+                <td><a href={`/dere-types/${type.id}/`}>Guide</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Where the suffix comes from</h2>
+    <div class="prose">
+      <p>
+        <strong>Dere</strong> is short for <em>deredere</em>, an onomatopoeic word
+        for acting openly affectionate. The pattern that made these labels useful
+        is the gap between a character’s public behavior and their behavior once
+        they trust someone. A tsundere is defined by that gap. So is a kuudere,
+        just with a quieter baseline.
+      </p>
+      <p>
+        Fans kept adding prefixes: <em>tsun-tsun</em> for a bristling, spiky
+        manner, <em>yanderu</em> for a mind under strain, <em>kuuru</em> for cool,
+        <em>danmari</em> for silence, <em>hime</em> for princess, <em>kami</em> for
+        god, <em>baka</em> for fool, <em>sado</em> for the Marquis de Sade, and
+        <em>maya</em> for illusion. The prefix describes the surface; the suffix
+        describes what appears underneath.
+      </p>
+      <p>
+        These labels are descriptive, not diagnostic. They are a vocabulary for
+        talking about behavior in fiction and in yourself. If a result feels wrong,
+        the useful move is to read the neighboring types and see which description
+        actually matches how you act when no one is watching.
+      </p>
+    </div>
+    <div class="cta-panel">
+      <div>
+        <h2>Not sure which one is you?</h2>
+        <p>Sixteen scenarios will sort the ten types with a transparent score.</p>
+      </div>
+      <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+    </div>
+  </section>
+</BaseLayout>

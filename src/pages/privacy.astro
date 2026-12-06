@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacy Policy | Whichtype';
+const description =
+  'How whichtype.app handles quiz answers, analytics and advertising. Scores are computed in your browser; no answers are stored on a server.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Privacy', href: '/privacy/' },
+  ]}
+>
+  <article class="page-narrow">
+    <div class="page-head">
+      <h1>Privacy policy</h1>
+      <p>Last updated: December 6, 2026. This policy covers whichtype.app only.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Quiz answers and results</h2>
+      <p>
+        The dere test runs entirely in your browser. Your answers are not sent to a
+        server, not attached to an account, and not stored in a database. There is
+        no login and no profile.
+      </p>
+      <p>
+        When you finish, the result is encoded into the page URL so the link can be
+        reopened or shared. That means anyone who has the full result link can see
+        the scores it contains. The default share link points to a static result
+        page instead and does not include your individual answers.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        The site uses a lightweight analytics tool to count page views and basic
+        interaction events such as quiz starts, quiz completions and share button
+        clicks. Events are aggregated and are not used to identify you. If the
+        analytics tool is configured with cookies, it will only load after the
+        consent process described below where consent is required.
+      </p>
+
+      <h2>Advertising</h2>
+      <p>
+        There is no advertising while the site is below roughly 1,000 daily
+        visitors. If ads are added later, they will be limited to banner placements;
+        no pop-ups, pop-unders or auto-redirects. Where required, advertising
+        scripts will not load until cookie consent has been collected.
+      </p>
+
+      <h2>Third-party services</h2>
+      <p>
+        The site is hosted as static files. The hosting provider may process
+        standard technical logs such as IP address, user agent and request time for
+        security and delivery. Fonts and scripts are served from the site itself
+        wherever possible.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The site is a light entertainment quiz and is not directed at children under
+        13. No personal information is requested from any visitor.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the updated date at the top of this page will
+        change. Continued use of the site after an update means you accept the
+        revised policy.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        For privacy questions, use the contact details published with the site
+        registration information for whichtype.app.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

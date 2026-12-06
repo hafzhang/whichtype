@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Quiz from '../components/Quiz.astro';
+import { SITE } from '../consts.ts';
+import { questions } from '../data/questions.ts';
+import { types } from '../data/types.ts';
+import { webSiteJsonLd, webApplicationJsonLd, quizJsonLd } from '../lib/seo.ts';
+
+const jsonLd = [webSiteJsonLd(), webApplicationJsonLd(), quizJsonLd(questions.length)];
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <span class="eyebrow">16 scenarios · about 2 minutes</span>
+    <h1>
+      Which <span class="grad">dere type</span> are you, really?
+    </h1>
+    <p class="lede">
+      Answer sixteen everyday scenarios and get a primary dere type, a wing type,
+      and a transparent breakdown of all ten. No sign-up, no wrong answers, no
+      personality quiz nonsense you have to squint at.
+    </p>
+    <ul class="chips" aria-label="Test features">
+      <li class="chip"><span class="dot" style="color:#ff5f9e"></span>10 dere types</li>
+      <li class="chip"><span class="dot" style="color:#8b5cf6"></span>Transparent +3 / +1 scoring</li>
+      <li class="chip"><span class="dot" style="color:#35d0bd"></span>Share card included</li>
+      <li class="chip"><span class="dot" style="color:#ffd166"></span>Nothing stored</li>
+    </ul>
+  </section>
+
+  <div class="home-grid">
+    <Quiz
+      mode="main"
+      questions={questions}
+      startLabel="Choose an answer — it advances automatically."
+    />
+  </div>
+
+  <section class="section" id="how-it-works">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">A quiz you can actually audit</h2>
+        <p>No hidden weighting, no “AI” black box. Every answer is worth exactly four points.</p>
+      </div>
+    </div>
+    <div class="trait-grid">
+      <div class="trait">
+        <strong>1. Sixteen scenarios</strong>
+        Each question is an everyday moment — a compliment, a late reply, a group project
+        falling apart. Pick the reaction that sounds like you.
+      </div>
+      <div class="trait">
+        <strong>2. +3 primary / +1 wing</strong>
+        Every option adds 3 points to one dere type and 1 point to a related type.
+        Sixteen answers always distribute exactly 64 points.
+      </div>
+      <div class="trait">
+        <strong>3. Primary + wing</strong>
+        Your top score is your primary type. The runner-up is your wing: the flavor
+        that bends the main type in a different direction.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">The ten types</h2>
+        <p>Every type has a full guide, a real result page, and a place in the scoring.</p>
+      </div>
+      <a class="btn btn-small" href="/dere-types/">Open the full chart</a>
+    </div>
+    <div class="type-grid">
+      {
+        types.map((type) => (
+          <a class="type-card" href={`/dere-types/${type.id}/`} style={`--type-color:${type.color}`}>
+            <div class="type-card-head">
+              <h3>{type.name}</h3>
+              <span class="type-kana">{type.kana}</span>
+            </div>
+            <p class="type-tagline">{type.tagline}</p>
+            <div class="type-card-actions">
+              <span>Read the guide</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-panel">
+      <div>
+        <h2>Already know your type?</h2>
+        <p>Run a focused test, or see how tsundere and yandere actually differ.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/tsundere-test/">Tsundere test</a>
+        <a class="btn" href="/yandere-test/">Yandere test</a>
+        <a class="btn" href="/compare/tsundere-vs-yandere/">Tsundere vs yandere</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Quiz from '../components/Quiz.astro';
+import { singleTests } from '../data/singleTests.ts';
+import { articleJsonLd } from '../lib/seo.ts';
+
+const test = singleTests.yandere;
+const jsonLd = [
+  articleJsonLd({
+    headline: 'Yandere Test: How Yandere Are You?',
+    description: test.description,
+    path: test.slug,
+    image: '/og/yandere-test.png',
+  }),
+];
+---
+
+<BaseLayout
+  title={test.metaTitle}
+  description={test.description}
+  canonicalPath={test.slug}
+  ogImage="/og/yandere-test.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Yandere Test', href: test.slug },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <span class="eyebrow">8 scenarios · about a minute</span>
+    <h1>Yandere Test</h1>
+    <p class="lede">{test.intro}</p>
+  </section>
+
+  <Quiz
+    mode="single"
+    questions={test.questions}
+    targetType={test.type}
+    testSlug={test.slug}
+    startLabel="Answer for how you actually behave."
+  />
+
+  <section class="section">
+    <div class="prose">
+      <h2>How this focused test scores</h2>
+      <p>
+        Each question offers one answer worth 2 points, one worth 1, and one worth 0.
+        The total out of 16 becomes your match percentage. This test measures only
+        yandere intensity, so it does not produce a wing type.
+      </p>
+      <p>
+        The <a href="/">full dere test</a> places yandere against nine other types
+        and shows the whole distribution, which is more useful if your result feels
+        mixed.
+      </p>
+      <h2>Read before you self-diagnose</h2>
+      <p>
+        “Yandere” in fandom is a fictional archetype, not a clinical label. The
+        <a href="/dere-types/yandere/">yandere guide</a> explains the etymology and
+        the difference between intensity and actual harm. For the common confusion,
+        see <a href="/compare/tsundere-vs-yandere/">tsundere vs yandere</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

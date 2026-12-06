@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tsundere",
+    "name": "Tsundere",
+    "kana": "ツンデレ",
+    "tagline": "Spiky on the outside, fiercely loyal underneath.",
+    "color": "#ff5f8a",
+    "colorAlt": "#ff9ab5"
+  },
+  {
+    "id": "yandere",
+    "name": "Yandere",
+    "kana": "ヤンデレ",
+    "tagline": "Sweet on the surface, devotion running at full volume.",
+    "color": "#e0355c",
+    "colorAlt": "#ff7a92"
+  },
+  {
+    "id": "kuudere",
+    "name": "Kuudere",
+    "kana": "クーデレ",
+    "tagline": "Cool and quiet, warm with the people you trust.",
+    "color": "#5aa9ff",
+    "colorAlt": "#9bd0ff"
+  },
+  {
+    "id": "dandere",
+    "name": "Dandere",
+    "kana": "ダンデレ",
+    "tagline": "Silent in a crowd, talkative with the right person.",
+    "color": "#9b8cff",
+    "colorAlt": "#c4baff"
+  },
+  {
+    "id": "deredere",
+    "name": "Deredere",
+    "kana": "デレデレ",
+    "tagline": "Open, bright, and completely unable to hide it.",
+    "color": "#ffab3d",
+    "colorAlt": "#ffd08a"
+  },
+  {
+    "id": "himedere",
+    "name": "Himedere",
+    "kana": "ヒメデレ",
+    "tagline": "Royal treatment expected, soft heart included.",
+    "color": "#ffd166",
+    "colorAlt": "#ffe9ac"
+  },
+  {
+    "id": "kamidere",
+    "name": "Kamidere",
+    "kana": "カミデレ",
+    "tagline": "Unshakable confidence with a god-tier self-image.",
+    "color": "#b07cff",
+    "colorAlt": "#d9c2ff"
+  },
+  {
+    "id": "bakadere",
+    "name": "Bakadere",
+    "kana": "バカデレ",
+    "tagline": "Clumsy, honest, and accidentally the funniest person here.",
+    "color": "#7ee787",
+    "colorAlt": "#b5f3bb"
+  },
+  {
+    "id": "sadodere",
+    "name": "Sadodere",
+    "kana": "サドデレ",
+    "tagline": "Loves to tease, means well, enjoys watching you squirm.",
+    "color": "#f472b6",
+    "colorAlt": "#ffb3d9"
+  },
+  {
+    "id": "mayadere",
+    "name": "Mayadere",
+    "kana": "マヤデレ",
+    "tagline": "Starts as the enemy, becomes the most reliable ally.",
+    "color": "#3fd0bd",
+    "colorAlt": "#8ce8dc"
+  }
+]

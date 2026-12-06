@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { types, typeMap, type TypeId } from '../../data/types.ts';
+import { typeContent } from '../../data/typeContent.ts';
+import { articleJsonLd } from '../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return types.map((type) => ({
+    params: { type: type.id },
+    props: { type },
+  }));
+}
+
+const { type } = Astro.props as { type: (typeof types)[number] };
+const content = typeContent[type.id];
+const summary = content.summary;
+const description =
+  summary.length > 156 ? `${summary.slice(0, 153).trimEnd()}…` : summary;
+
+const testHref =
+  type.id === 'tsundere' || type.id === 'yandere'
+    ? `/${type.id}-test/`
+    : '/#quiz';
+
+const related = content.related.map((id: TypeId) => typeMap[id]);
+
+const jsonLd = [
+  articleJsonLd({
+    headline: `${type.name}: Meaning, Traits and Examples`,
+    description,
+    path: `/dere-types/${type.id}/`,
+    image: `/og/dere-types-${type.id}.png`,
+  }),
+];
+---
+
+<BaseLayout
+  title={`${type.name}: Meaning, Traits & Anime Examples | Whichtype`}
+  description={description}
+  canonicalPath={`/dere-types/${type.id}/`}
+  ogImage={`/og/dere-types-${type.id}.png`}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Dere Types', href: '/dere-types/' },
+    { name: type.name, href: `/dere-types/${type.id}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="entry-hero" style={`--type-color:${type.color}`}>
+      <div class="entry-kana">{type.kana}</div>
+      <h1>{type.name}</h1>
+      <p class="entry-tagline">{type.tagline}</p>
+      <p class="entry-summary">{content.summary}</p>
+      <div class="actions" style="justify-content:flex-start;margin-top:20px">
+        <a class="btn btn-primary" href={testHref}>Test if you are {type.name}</a>
+        <a class="btn" href={`/result/${type.id}/`}>{type.name} result page</a>
+      </div>
+    </header>
+
+    <div class="two-col">
+      <section class="panel" style={`--type-color:${type.color}`}>
+        <h3>Outer behavior</h3>
+        <p>{content.outward}</p>
+      </section>
+      <section class="panel" style={`--type-color:${type.color}`}>
+        <h3>Inner motive</h3>
+        <p>{content.inward}</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Signals people notice</h2>
+      <ul class="signal-list" style={`--type-color:${type.color}`}>
+        {content.signals.map((signal) => <li>{signal}</li>)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="two-col">
+        <div class="panel">
+          <h3>Strengths</h3>
+          <ul class="prose" style="margin-bottom:0">
+            {content.strengths.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Blind spots</h3>
+          <ul class="prose" style="margin-bottom:0">
+            {content.blindSpots.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Character examples</h2>
+      <p class="muted">
+        Names and original descriptions only — no official artwork, no copied
+        profiles. These are illustrations of the pattern, not claims about canon.
+      </p>
+      <ul class="character-list">
+        {
+          content.characters.map((character) => (
+            <li class="character">
+              <strong>{character.name}</strong>
+              <span class="source">{character.source}</span>
+              <p>{character.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Where “{type.name.toLowerCase()}” comes from</h2>
+      <div class="prose">
+        <p>
+          <strong>{content.etymology.prefix}</strong> means {content.etymology.meaning}.
+          {content.etymology.note}
+        </p>
+        <p>
+          The word still describes behavior, not destiny. Use it as a shortcut for a
+          pattern you recognize, and let the specific person fill in the rest.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Related types</h2>
+      <div class="related">
+        {
+          related.map((item) => (
+            <a href={`/dere-types/${item.id}/`}>
+              <span class="dot" style={`--rel-color:${item.color}`} />
+              {item.name}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="cta-panel">
+      <div>
+        <h2>Are you actually {type.name.toLowerCase()}?</h2>
+        <p>
+          Take the focused test for a match score, or run the full dere test to see
+          your primary, wing and all ten percentages.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={testHref}>Start the test</a>
+        <a class="btn" href={`/result/${type.id}/`}>See the {type.name} result</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

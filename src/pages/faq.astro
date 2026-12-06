@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { faq } from '../data/faq.ts';
+import { faqJsonLd, articleJsonLd } from '../lib/seo.ts';
+
+const title = 'Dere Test FAQ: Dere Types, Scoring & Accuracy | Whichtype';
+const description =
+  'Answers to the common questions about the Whichtype dere test: what a dere is, how the 64-point scoring works, whether answers are stored, and what a wing type means.';
+
+const jsonLd = [
+  articleJsonLd({
+    headline: 'Dere Test FAQ',
+    description,
+    path: '/faq/',
+    image: '/og/faq.png',
+  }),
+  faqJsonLd(faq),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/faq/"
+  ogImage="/og/faq.png"
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'FAQ', href: '/faq/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <h1>Dere test FAQ</h1>
+    <p>
+      Short answers about the words, the scoring and what this site does with your
+      answers. If a question is missing, the <a href="/dere-types/">type guides</a>
+      go deeper on each pattern.
+    </p>
+  </div>
+
+  <div class="faq-list">
+    {
+      faq.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <div class="faq-answer">{item.answer}</div>
+        </details>
+      ))
+    }
+  </div>
+
+  <div class="cta-panel">
+    <div>
+      <h2>Ready to answer sixteen questions?</h2>
+      <p>Two minutes, ten types, one wing, zero accounts.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+      <a class="btn" href="/dere-types/">Browse dere types</a>
+    </div>
+  </div>
+</BaseLayout>

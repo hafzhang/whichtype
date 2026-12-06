@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { types } from '../../data/types.ts';
+
+const title = 'Your Dere Test Result | Whichtype';
+const description =
+  'A shared Whichtype dere test result. This page restores the ten type scores from the link you opened.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  noindex={true}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Your Result', href: '/result/' },
+  ]}
+>
+  <div class="viewer-shell">
+    <div class="page-head">
+      <h1>Your dere test result</h1>
+      <p>
+        This page rebuilds the result from the link you opened. Scores are read in
+        your browser; nothing is looked up on a server.
+      </p>
+    </div>
+
+    <div class="viewer-card" data-result-viewer>
+      <div class="viewer-fallback" data-fallback>
+        <h2>No result data in this link</h2>
+        <p class="muted">
+          The link is missing its score parameters. Take the test to generate a
+          result, or copy the full result link again after finishing.
+        </p>
+        <div class="actions" style="justify-content:flex-start">
+          <a class="btn btn-primary" href="/#quiz">Take the dere test</a>
+          <a class="btn" href="/dere-types/">Browse dere types</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Browse static result pages</h2>
+      <p class="muted">
+        These pages are indexable and describe what each result usually means. Your
+        personal scores stay in the private-looking link above.
+      </p>
+      <div class="related">
+        {
+          types.map((type) => (
+            <a href={`/result/${type.id}/`}>
+              <span class="dot" style={`--rel-color:${type.color}`} />
+              {type.name}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/result-client.ts';
+</script>

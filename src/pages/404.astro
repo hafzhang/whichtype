@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found | Whichtype';
+---
+
+<BaseLayout title={title} description="That page does not exist." canonicalPath="/404/" noindex={true}>
+  <div class="page-narrow center">
+    <div class="page-head">
+      <h1>404 — this type does not exist</h1>
+      <p>
+        The page you asked for is missing. The dere test is still one click away.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Take the dere test</a>
+      <a class="btn" href="/dere-types/">Browse dere types</a>
+      <a class="btn" href="/faq/">Read the FAQ</a>
+    </div>
+  </div>
+</BaseLayout>
